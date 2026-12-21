@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assam Iron Traders | RTGS & NEFT Desk</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{--navy:#102746;--blue:#1d4f91;--blue2:#2f6fc1;--bg:#f3f6fb;--ink:#172334;--muted:#68778c;--line:#dce4ef;--green:#16835d;--red:#b53c43;--white:#fff;--shadow:0 12px 32px #16345a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,Arial,sans-serif}
+header{background:linear-gradient(115deg,#102746,#1d4f91);color:#fff;padding:18px max(18px,calc((100% - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.brandmark{width:43px;height:43px;border:1px solid #ffffff55;border-radius:12px;display:grid;place-items:center;font-size:21px}.brand h1{font-size:19px;margin:0 0 4px}.brand p{margin:0;color:#d7e4f5;font-size:12px}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.primary{background:var(--blue);color:white}.header-actions .primary{background:#fff;color:var(--navy)}.green{background:var(--green);color:#fff}.soft{background:#eaf0f8;color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}.outline{border:1px solid var(--line);background:#fff;color:var(--navy)}
+main{max-width:1440px;margin:22px auto;padding:0 18px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.layout{display:grid;grid-template-columns:minmax(340px,.95fr) minmax(440px,1.05fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid #e7edf5;border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.panel h2{font-size:16px;margin:0 0 15px;color:var(--navy)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sectionhead h2{margin:0}.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:800;color:#53647b;letter-spacing:.25px}
+input,select,textarea{width:100%;min-width:0;border:1px solid #d5deea;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font:14px Arial;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#6a9bd8;box-shadow:0 0 0 3px #2f6fc116}textarea{min-height:62px;resize:vertical}
+.readonly{background:#f4f7fb;color:#526176}
+.hint{font-size:11px;line-height:1.5;color:var(--muted);margin:13px 0 0}
+.preview-wrap{overflow:auto}.paper{width:100%;max-width:780px;margin:auto;background:white;border:3px solid #222;padding:13px;font-family:Arial,sans-serif;font-size:12px;line-height:1.22;color:#111}
+.bankhead{text-align:center;margin:0 auto 5px;width:235px;border:1px solid #222;padding:5px;font-weight:bold;font-size:16px}.bankhead small{display:block;font-size:10px;margin-top:3px}
+.paper h2{text-align:center;font-size:21px;margin:4px 0 9px;border-bottom:2px solid #222;padding-bottom:4px;color:#111}
+.meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:9px 0}.meta span{border-bottom:1px dotted #222;min-height:17px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}.paper td,.paper th{border:1px solid #222;padding:4px 5px;vertical-align:middle;overflow-wrap:anywhere}.paper th{font-size:20px;letter-spacing:1px}.paper td.label{width:14%;font-weight:400;font-size:11px}.paper td.value{width:36%;height:26px}
+.statement{margin:5px 0}.conditions{text-align:center;font-size:18px;font-weight:bold;text-decoration:underline;margin:5px 0 7px}.terms{font-size:10.5px;line-height:1.3}.terms p{margin:4px 0}
+.signrow{display:flex;justify-content:space-between;margin:23px 0 9px;padding-bottom:7px;border-bottom:1px dotted #222}.ack{text-align:center;font-size:18px;font-weight:bold;text-decoration:underline;margin:5px 0}.ackgrid{display:grid;grid-template-columns:1.2fr 1fr;min-height:110px;font-size:14px;overflow-wrap:anywhere}.ackbottom{display:flex;justify-content:space-between;margin-top:12px;font-size:14px}
+.saved{margin-top:18px}.saved table{font-size:12px}.saved td,.saved th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.saved th{color:var(--muted);font-size:11px}.saved .actions{white-space:nowrap}.smallbtn{padding:6px 8px;font-size:11px;margin:2px}
+.empty{color:var(--muted);padding:15px 0}.scan-status{display:none;margin:12px 0;padding:11px 12px;border-radius:9px;background:#eef5ff;color:#244d7d;font-size:12px;line-height:1.45}.scan-status.show{display:block}
+.modal{display:none;position:fixed;inset:0;background:#08182dcc;z-index:20;padding:18px;overflow:auto;align-items:center;justify-content:center}.modal.open{display:flex}.dialog{width:min(760px,100%);background:white;border-radius:16px;padding:19px;box-shadow:0 20px 70px #0004}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.dialoghead h2{margin:0;font-size:18px;color:var(--navy)}.close{background:#eef2f7;color:#334}.scan-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.camera-box{background:#0c1726;border-radius:12px;min-height:240px;display:grid;place-items:center;overflow:hidden;color:#fff}.camera-box video,.camera-box img{width:100%;height:100%;max-height:390px;object-fit:contain}.camera-placeholder{padding:25px;text-align:center;color:#d9e4f1}.scan-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.scan-side p{color:var(--muted);font-size:12px;line-height:1.5}.progress{height:7px;background:#e7edf5;border-radius:20px;overflow:hidden;margin-top:10px}.progress span{display:block;width:0;height:100%;background:var(--blue2);transition:width .2s}.extracted{background:#f5f8fc;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;max-height:170px;overflow:auto;white-space:pre-wrap;font-size:11px;color:#53647b}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.paper{max-width:780px}}@media(max-width:620px){main{padding:0 10px}.panel{padding:14px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.scan-grid{grid-template-columns:1fr}.header-actions{width:100%}.header-actions button{flex:1}.paper{min-width:570px}.preview-wrap{overflow-x:auto}}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{width:210mm;height:297mm;margin:0!important;padding:0!important;background:#fff}.no-print,header,.toolbar,.entry-panel,.saved{display:none!important}main{width:210mm;max-width:none;height:297mm;margin:0!important;padding:0!important}.layout{display:block;margin:0;padding:0}.preview-wrap{overflow:visible;margin:0;padding:0}.paper{width:210mm;height:297mm;max-width:none;min-width:0;margin:0;padding:7mm;border:3px solid #222;box-shadow:none;font-size:11px;overflow:hidden}.paper h2{font-size:20px}.paper th{font-size:20px}.paper td.label{font-size:10px}.terms{font-size:10px}.ackgrid{min-height:110px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brandmark">₹</div><div><h1>RTGS / NEFT Desk</h1><p>ASSAM IRON TRADERS · INDIAN BANK · NORTH LAKHIMPUR</p></div></div>
+  <div class="header-actions">
+    <button class="primary" onclick="openScanner()">▣ &nbsp; Scan Bill</button>
+    <button class="soft" onclick="document.getElementById('billFile').click()">＋ Upload Bill</button>
+  </div>
+</header>
+<main>
+  <div class="toolbar no-print">
+    <button class="primary" onclick="printChallan()">Print Challan</button>
+    <button class="green" onclick="saveEntry()">Save Entry</button>
+    <button class="soft" onclick="newEntry()">New / Clear Beneficiary</button>
+    <button class="soft" onclick="exportCSV()">Export Saved Entries to Excel</button>
+  </div>
+  <div class="layout">
+    <section class="panel entry-panel">
+      <div class="sectionhead"><div><h2>Challan details</h2><div class="sub">Sender details stay pre-filled. Check scanned details before printing.</div></div></div>
+      <div class="fields">
+        <div class="field"><label for="branch">INDIAN BANK BRANCH</label><input id="branch" value="North Lakhimpur"></div>
+        <div class="field"><label for="date">DATE</label><input id="date" type="date"></div>
+        <div class="field full"><label for="sender">SENDER NAME & ADDRESS</label><textarea id="sender">ASSAM IRON TRADERS, NT Road, North Lakhimpur</textarea></div>
+        <div class="field"><label for="mobile">SENDER MOBILE NO.</label><input id="mobile" value="9435088891"></div>
+        <div class="field"><label for="senderac">SENDER A/C NO.</label><input id="senderac" value="515639328"></div>
+        <div class="field"><label for="mode">MODE OF REMITTANCE</label><select id="mode"><option>RTGS</option><option>NEFT</option></select></div>
+        <div class="field"><label for="amount">AMOUNT (₹)</label><input id="amount" inputmode="decimal" placeholder="Enter amount"></div>
+        <div class="field"><label for="charges">CHARGES (₹)</label><input id="charges" inputmode="decimal" placeholder="Enter charges"></div>
+        <div class="field"><label for="total">TOTAL AMOUNT (₹)</label><input id="total" class="readonly" readonly placeholder="Auto-calculated"></div>
+        <div class="field full"><label for="purpose">PURPOSE OF REMITTANCE</label><input id="purpose" value="Business"></div>
+        <div class="field full"><label for="benname">BENEFICIARY NAME</label><input id="benname" placeholder="Enter beneficiary name"></div>
+        <div class="field"><label for="bank">BENEFICIARY BANK NAME</label><input id="bank" placeholder="Bank name"></div>
+        <div class="field"><label for="benbranch">BENEFICIARY BRANCH</label><input id="benbranch" placeholder="Branch name"></div>
+        <div class="field"><label for="ifsc">IFSC CODE</label><input id="ifsc" placeholder="IFSC code" maxlength="11" style="text-transform:uppercase"></div>
+        <div class="field"><label for="acctype">TYPE OF ACCOUNT</label><select id="acctype"><option value=""></option><option>Current</option><option>Savings</option><option>Other</option></select></div>
+        <div class="field"><label for="benac">BENEFICIARY ACCOUNT NO.</label><input id="benac" inputmode="numeric" placeholder="Account number"></div>
+        <div class="field"><label for="confirmac">CONFIRM BENEFICIARY A/C NO.</label><input id="confirmac" inputmode="numeric" placeholder="Re-enter account number"></div>
+        <div class="field"><label for="pan">PAN NO.</label><input id="pan" placeholder="PAN (if applicable)" maxlength="10" style="text-transform:uppercase"></div>
+        <div class="field full"><label for="amountwords">AMOUNT IN WORDS (CUSTOMER ACKNOWLEDGEMENT)</label><input id="amountwords" placeholder="Rupees ... only"></div>
+        <div class="field"><label for="transferdate">DATE OF TRANSFER</label><input id="transferdate" type="date"></div>
+        <div class="field"><label for="urt">URT NO. / IDBI</label><input id="urt" placeholder="For bank use"></div>
+      </div>
+      <div id="scanNotice" class="scan-status show">Tip: Use <b>Scan Bill</b> to photograph an invoice. The scanner reads visible text; verify bank and account details against the original bill.</div>
+      <p class="hint">Sender defaults retained from your original form: Assam Iron Traders, NT Road, North Lakhimpur · 9435088891 · A/c 515639328. Saved entries are stored in this browser on this device. OCR requires an internet connection to load the recognition engine.</p>
+    </section>
+    <section class="preview-wrap">
+      <div class="paper" id="paper">
+        <div class="bankhead">इंडियन बैंक　✥　Indian Bank<small>इलाहाबाद बैंक　　ALLAHABAD</small></div>
+        <h2>Challan For Remittance Through RTGS / NEFT</h2>
+        <div class="meta"><div>INDIAN BANK</div><div>Branch: <span id="p_branch"></span></div><div>Date: <span id="p_date"></span></div></div>
+        <table>
+          <colgroup><col style="width:14%"><col style="width:36%"><col style="width:14%"><col style="width:36%"></colgroup>
+          <tr><th colspan="2">SENDER</th><th colspan="2">BENEFICIARY</th></tr>
+          <tr><td class="label">Name &amp;<br>Address</td><td class="value"><div id="p_sender"></div></td><td class="label">Name</td><td class="value" id="p_benname"></td></tr>
+          <tr><td class="label">Mobile No.</td><td class="value" id="p_mobile"></td><td class="label">Bank’s<br>Name</td><td class="value" id="p_bank"></td></tr>
+          <tr><td class="label">A/c. No.</td><td class="value" id="p_senderac"></td><td class="label">Branch<br>Name</td><td class="value" id="p_benbranch"></td></tr>
+          <tr><td class="label">Mode of<br>Remittance</td><td class="value" id="p_mode"></td><td class="label">IFSC<br>Code</td><td class="value" id="p_ifsc"></td></tr>
+          <tr><td class="label">Amount</td><td class="value" id="p_amount"></td><td class="label">Type of<br>Account</td><td class="value" id="p_acctype"></td></tr>
+          <tr><td class="label">Charges</td><td class="value" id="p_charges"></td><td class="label">Account No.</td><td class="value" id="p_benac"></td></tr>
+          <tr><td class="label">Total<br>Amount</td><td class="value" id="p_total"></td><td class="label">Confirm<br>A/c. No.</td><td class="value" id="p_confirmac"></td></tr>
+          <tr><td class="label">Purpose of<br>Remittance</td><td class="value" id="p_purpose"></td><td class="label">PAN No.</td><td class="value" id="p_pan"></td></tr>
+        </table>
+        <div class="statement">Remit the amount as per above details by debiting my / our account for the amount of remittance<br>Plus applicable charges</div>
+        <div class="conditions">CONDITION OF TRANSFER</div>
+        <div class="terms">
+          <p>1.　Remitting bank shall not be liable for any loss of damage arising or resulting from delay in Transmission/delivery or non-delivery of electronic message or any mistake, omission, or error in Transmission of delivery thereof or in deciphering the message from any cause whatsoever or from its misinterpretation received or the action of the destination bank or any act or even beyond control.</p>
+          <p>2.　All payments instruction should be checked carefully by the remitter.</p>
+          <p>　　Messages received after cut-off time will be sent on the next working day.</p>
+        </div>
+        <div class="signrow"><span>Date: <span id="p_conditiondate"></span></span><span>Authorised Signatory</span></div>
+        <div class="ack">CUSTOMER ACKNOWLEDGMENT</div>
+        <div class="ackgrid"><div>Amount: <span id="p_ackamount"></span><br>(Rupees <span id="p_words"></span> only)<br>Debited Applicant’s A/c. No.: <span id="p_ackac"></span></div><div style="padding-top:18px">Date of Transfer: <span id="p_transferdate"></span><br><br>Beneficiary Name: <span id="p_ackbeneficiary"></span></div></div>
+        <div class="ackbottom"><span>URT No. IDIB: <span id="p_urt"></span><br><strong>ASSAM IRON TRADERS</strong></span><span></span></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel saved">
+    <div class="sectionhead"><h2>Saved entries on this device</h2><span class="sub" id="savedCount"></span></div>
+    <div id="savedList" class="empty">No entries saved yet.</div>
+  </section>
+</main>
+
+<input id="billFile" type="file" accept="image/*,.pdf" capture="environment" hidden onchange="handleFile(event)">
+<div class="modal" id="scannerModal" role="dialog" aria-modal="true" aria-label="Scan bill">
+ <div class="dialog">
+  <div class="dialoghead"><div><h2>Scan invoice / bill</h2><div class="sub">Capture with your camera or upload a clear photo.</div></div><button class="soft" onclick="closeScanner()">✕ Close</button></div>
+  <div class="scan-grid">
+   <div>
+    <div class="camera-box" id="cameraBox"><div class="camera-placeholder">Camera preview will appear here.<br>Allow camera access when prompted.</div></div>
+    <div class="scan-controls"><button class="primary" id="startCam" onclick="startCamera()">Open Camera</button><button class="green" id="captureBtn" onclick="capturePhoto()" disabled>Capture Bill</button><button class="soft" onclick="document.getElementById('billFile').click()">Upload Photo</button></div>
+   </div>
+   <div class="scan-side">
+    <b>How it works</b>
+    <p>1. Place the complete bill inside the camera frame.<br>2. Capture or upload a clear, well-lit image.<br>3. OCR reads the text and suggests matching challan fields.<br>4. Check every field before saving or printing.</p>
+    <button class="green" id="readBtn" onclick="readBill()" disabled>Read Bill & Fill Details</button>
+    <div id="progressText" class="sub" style="margin-top:12px">Waiting for an image.</div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div id="ocrText" class="extracted" style="display:none"></div>
+   </div>
+  </div>
+ </div>
+</div>
+<script>
+const ids=['branch','date','sender','mobile','senderac','mode','amount','charges','total','purpose','benname','bank','benbranch','ifsc','acctype','benac','confirmac','pan','amountwords','transferdate','urt'];
+const $=id=>document.getElementById(id);
+let cameraStream=null, capturedBlob=null, worker=null;
+function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function val(id){return $(id).value.trim()}
+function money(v){if(v===''||!Number.isFinite(Number(v)))return '';return '₹ '+Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dateText(v){return v?new Date(v+'T00:00:00').toLocaleDateString('en-IN'):''}
+function updateTotal(){let a=Number($('amount').value)||0,c=Number($('charges').value)||0;$('total').value=(a||c)?(a+c).toFixed(2):''}
+function render(){
+ updateTotal();
+ const map={branch:'branch',date:'date',sender:'sender',mobile:'mobile',senderac:'senderac',mode:'mode',amount:'amount',charges:'charges',total:'total',purpose:'purpose',benname:'benname',bank:'bank',benbranch:'benbranch',ifsc:'ifsc',acctype:'acctype',benac:'benac',confirmac:'confirmac',pan:'pan',amountwords:'words',transferdate:'transferdate',urt:'urt'};
+ for(const [src,dst] of Object.entries(map)){const el=$('p_'+dst);if(!el)continue;let v=val(src);if(['amount','charges','total'].includes(src))v=money(v);if(src==='date'||src==='transferdate')v=dateText(v);el.textContent=v;}
+ $('p_ackamount').textContent=money(val('amount'));$('p_ackac').textContent=val('senderac');$('p_ackbeneficiary').textContent=val('benname');$('p_conditiondate').textContent=dateText(val('date'));
+}
+ids.forEach(id=>$(id).addEventListener('input',render));
+$('date').value=today();$('transferdate').value=today();render();
+function data(){let o={};ids.forEach(k=>o[k]=$(k).value);return o}
+function fill(o){ids.forEach(k=>{if(o[k]!==undefined)$(k).value=o[k]});render();window.scrollTo({top:0,behavior:'smooth'})}
+function getEntries(){try{return JSON.parse(localStorage.getItem('ait_challans')||'[]')}catch(e){return []}}
+function saveEntry(){if(!val('benname')&&!val('amount')){alert('Please enter at least beneficiary name and amount before saving.');return}if(val('benac')&&val('confirmac')&&val('benac')!==val('confirmac')){alert('Beneficiary account numbers do not match. Please verify.');return}let a=getEntries();a.unshift({...data(),savedAt:new Date().toISOString()});localStorage.setItem('ait_challans',JSON.stringify(a));showSaved();alert('Entry saved on this device.')}
+function newEntry(){['benname','bank','benbranch','ifsc','acctype','benac','confirmac','pan','amount','charges','amountwords','urt'].forEach(k=>$(k).value='');$('date').value=today();$('transferdate').value=today();render();window.scrollTo({top:0,behavior:'smooth'})}
+function printChallan(){render();if(val('benac')&&val('confirmac')&&val('benac')!==val('confirmac')){alert('Beneficiary account numbers do not match. Please verify before printing.');return}window.print()}
+function deleteEntry(i){let a=getEntries();a.splice(i,1);localStorage.setItem('ait_challans',JSON.stringify(a));showSaved()}
+function loadEntry(i){fill(getEntries()[i])}
+function showSaved(){let a=getEntries();$('savedCount').textContent=a.length+' saved';if(!a.length){$('savedList').textContent='No entries saved yet.';$('savedList').className='empty';return}$('savedList').className='';let t=document.createElement('table');t.innerHTML='<thead><tr><th>Date</th><th>Beneficiary</th><th>Amount</th><th>Mode</th><th>Actions</th></tr></thead>';let body=document.createElement('tbody');a.forEach((x,i)=>{let tr=document.createElement('tr');[x.date||'',x.benname||'',x.amount||'',x.mode||''].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.className='actions';let b=document.createElement('button');b.className='smallbtn soft';b.textContent='Load';b.onclick=()=>loadEntry(i);let del=document.createElement('button');del.className='smallbtn danger';del.textContent='Delete';del.onclick=()=>deleteEntry(i);td.append(b,del);tr.appendChild(td);body.appendChild(tr)});t.appendChild(body);$('savedList').replaceChildren(t)}
+function exportCSV(){let a=getEntries();if(!a.length){alert('No saved entries to export.');return}let cols=ids;let esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let csv=[cols.join(','),...a.map(o=>cols.map(k=>esc(o[k])).join(','))].join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});let u=URL.createObjectURL(blob);let link=document.createElement('a');link.href=u;link.download='Assam_Iron_Traders_Challans.csv';link.click();URL.revokeObjectURL(u)}
+showSaved();
+
+function openScanner(){$('scannerModal').classList.add('open')}
+function closeScanner(){stopCamera();$('scannerModal').classList.remove('open')}
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}const v=$('cameraBox').querySelector('video');if(v)v.srcObject=null;$('captureBtn').disabled=true}
+async function startCamera(){
+ try{stopCamera();const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});cameraStream=stream;$('cameraBox').innerHTML='';const video=document.createElement('video');video.autoplay=true;video.playsInline=true;video.srcObject=stream;$('cameraBox').appendChild(video);$('captureBtn').disabled=false;$('progressText').textContent='Camera ready. Position the bill and capture.'}
+ catch(e){$('progressText').textContent='Could not open camera: '+e.message+'. Use Upload Photo instead.'}
+}
+function capturePhoto(){
+ const video=$('cameraBox').querySelector('video');if(!video)return;const canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext('2d').drawImage(video,0,0);canvas.toBlob(blob=>{capturedBlob=blob;$('cameraBox').innerHTML='';const img=document.createElement('img');img.src=URL.createObjectURL(blob);$('cameraBox').appendChild(img);$('readBtn').disabled=false;$('progressText').textContent='Image captured. Ready to read.';stopCamera()},'image/jpeg',.92)
+}
+async function handleFile(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(file.type==='application/pdf'){alert('Please upload a photo or screenshot of the bill (JPG, PNG or WEBP). PDF scanning is not supported in this version.');event.target.value='';return}
+ capturedBlob=file;openScanner();stopCamera();$('cameraBox').innerHTML='';const img=document.createElement('img');img.src=URL.createObjectURL(file);$('cameraBox').appendChild(img);$('readBtn').disabled=false;$('progressText').textContent='Image uploaded. Ready to read.';event.target.value='';
+}
+function setProgress(p,msg){$('progressBar').style.width=Math.round(p*100)+'%';$('progressText').textContent=msg}
+function clean(s){return String(s||'').replace(/[|]/g,'I').replace(/\s+/g,' ').trim()}
+function findMatch(text,patterns){for(const p of patterns){const m=text.match(p);if(m&&m[1])return clean(m[1])}return ''}
+function parseBill(raw){
+ const t=raw.replace(/\r/g,'\n'),one=t.replace(/\n+/g,' '),upper=one.toUpperCase(),out={};
+ out.ifsc=findMatch(upper,[/\b([A-Z]{4}0[A-Z0-9]{6})\b/]);
+ out.pan=findMatch(upper,[/\b([A-Z]{5}[0-9]{4}[A-Z])\b/]);
+ out.benac=findMatch(one,[/(?:A\/C(?:COUNT)?\s*(?:NO\.?|NUMBER)?|ACCOUNT\s*(?:NO\.?|NUMBER)|ACCT\.?\s*NO\.?)\s*[:#\-]?\s*([0-9][0-9 \-]{7,20})/i,/(?:BENEFICIARY\s*A\/C)\s*[:#\-]?\s*([0-9][0-9 \-]{7,20})/i]);
+ if(out.benac)out.benac=out.benac.replace(/[\s-]/g,'');
+ out.amount=findMatch(one,[/(?:GRAND\s*TOTAL|NET\s*AMOUNT|TOTAL\s*AMOUNT|INVOICE\s*TOTAL|TOTAL\s*DUE|AMOUNT\s*PAYABLE|PAYABLE)\s*[:\-]?\s*(?:INR|RS\.?|₹)?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i,/(?:RS\.?|INR|₹)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i]);
+ if(out.amount)out.amount=out.amount.replace(/,/g,'');
+ out.benname=findMatch(t,[/(?:BILL\s*TO|BILLED\s*TO|CUSTOMER\s*NAME|PARTY\s*NAME|PAYEE|BENEFICIARY|M\/S\.?)\s*[:\-]?\s*([A-Z][A-Z0-9 &.,'-]{3,60})/i]);
+ out.bank=findMatch(t,[/(?:BANK\s*NAME|BANK)\s*[:\-]\s*([A-Z][A-Z &.-]{2,35})/i]);
+ out.benbranch=findMatch(t,[/(?:BRANCH)\s*[:\-]\s*([A-Z][A-Z &.-]{2,35})/i]);
+ out.acctype=findMatch(t,[/(?:ACCOUNT\s*TYPE|A\/C\s*TYPE)\s*[:\-]\s*(CURRENT|SAVINGS?)/i]);
+ // If a labeled total wasn't found, use the largest plausible currency amount as a suggestion.
+ if(!out.amount){const nums=[...one.matchAll(/(?:₹|INR|RS\.?)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/gi)].map(m=>Number(m[1].replace(/,/g,''))).filter(n=>Number.isFinite(n)&&n>0);if(nums.length)out.amount=String(Math.max(...nums))}
+ return out;
+}
+async function readBill(){
+ if(!capturedBlob){alert('Capture or upload a bill first.');return}
+ if(!window.Tesseract){alert('OCR library could not load. Check your internet connection and reload the page.');return}
+ $('readBtn').disabled=true;$('ocrText').style.display='none';setProgress(.03,'Starting text recognition…');
+ try{
+  const result=await Tesseract.recognize(capturedBlob,'eng',{logger:m=>{if(m.status==='recognizing text')setProgress(m.progress,'Reading bill… '+Math.round(m.progress*100)+'%')}});
+  const raw=result.data.text||'';const fields=parseBill(raw);$('ocrText').style.display='block';$('ocrText').textContent='Recognised text (check against original bill):\n\n'+raw.slice(0,5000);
+  let count=0;
+  const mapping={benname:'benname',bank:'bank',benbranch:'benbranch',ifsc:'ifsc',benac:'benac',pan:'pan',amount:'amount',acctype:'acctype'};
+  for(const [key,id] of Object.entries(mapping)){if(fields[key]){$(id).value=fields[key];count++}}
+  if(fields.benac)$('confirmac').value=fields.benac;
+  render();setProgress(1,`Finished. ${count} field(s) suggested. Please verify all details manually.`);
+  $('scanNotice').className='scan-status show';$('scanNotice').textContent=`Bill scanned: ${count} field(s) filled where recognised. OCR can make mistakes—verify beneficiary name, IFSC, account number and amount against the original bill before printing.`;
+ }catch(e){setProgress(0,'Could not read this image: '+e.message)}
+ finally{$('readBtn').disabled=false}
+}
+$('scannerModal').addEventListener('click',e=>{if(e.target===$('scannerModal'))closeScanner()});
+</script>
+</body>
+</html>
